@@ -6,7 +6,7 @@
 - **Reference implementation (read-only):** `../BaskeTrack` — the shipped iOS app in SwiftUI. Its
   `SPEC.md` §3.1 is the behavioural baseline this port follows. Never edit anything in that repo.
 - **Working rules:** `CLAUDE.md`
-- **Status:** slice 001 (MVP) planned, not started.
+- **Status:** slice 001 (MVP) complete. T-001–T-005 landed, and every manual step was run on the `Pixel_API_36` emulator on 2026-12-13 (light and dark mode). The one step not covered is the swipe-to-delete Undo in dark mode; it was checked in light mode only.
 
 ---
 
@@ -94,9 +94,9 @@ Provider, Riverpod, Bloc or GetX.
 
 ## 3.1 Implemented baseline
 
-Nothing yet.
+FR-001 to FR-013 (slice 001, below). Two defects were found on the emulator and fixed before the slice closed: the shell's back handler called `pop()`, which skipped the session's `PopScope` and lost attempts without asking (now `maybePop()`); and `Drill.fromMap` returned UTC, so the detail sheet showed a different time than the row (it now converts to local time in that one place).
 
-## 3.2 Slice 001, MVP
+## 3.2 Slice 001, MVP — complete, see §3.1
 
 | ID | Requirement |
 |----|-------------|
