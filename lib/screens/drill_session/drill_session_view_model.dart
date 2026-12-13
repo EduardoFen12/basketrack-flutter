@@ -6,6 +6,7 @@ import 'package:uuid/uuid.dart';
 import '../../models/drill.dart';
 import '../../models/drill_store.dart';
 import '../../models/shot_type.dart';
+import '../../utils/format_time.dart';
 
 class DrillSessionViewModel extends ChangeNotifier {
   DrillSessionViewModel({
@@ -33,11 +34,7 @@ class DrillSessionViewModel extends ChangeNotifier {
   bool get canQuitImmediately => _attempts.isEmpty;
   String get counter => '$hits/$shots';
 
-  String get timeText {
-    final m = (_elapsed ~/ 60).toString().padLeft(2, '0');
-    final s = (_elapsed % 60).toString().padLeft(2, '0');
-    return '$m:$s';
-  }
+  String get timeText => formatTime(_elapsed);
 
   void _tick() {
     if (_isPaused) return;

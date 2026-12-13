@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models/drill_store.dart';
 import '../screens/drills/drills_screen.dart';
-import '../theme/app_colors.dart';
+import '../screens/history/history_screen.dart';
 
 class TabShell extends StatefulWidget {
   const TabShell({super.key, required this.store});
@@ -32,7 +32,7 @@ class _TabShellState extends State<TabShell> {
                 builder: (_) => DrillsScreen(store: widget.store),
               ),
             ),
-            const _Placeholder('History'),
+            HistoryScreen(store: widget.store),
           ],
         ),
         bottomNavigationBar: NavigationBar(
@@ -45,25 +45,6 @@ class _TabShellState extends State<TabShell> {
             ),
             NavigationDestination(icon: Icon(Icons.history), label: 'History'),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-class _Placeholder extends StatelessWidget {
-  const _Placeholder(this.title);
-
-  final String title;
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Text(
-        title,
-        style: TextStyle(
-          fontSize: 28,
-          color: AppColors.labelPrimary.of(context),
         ),
       ),
     );

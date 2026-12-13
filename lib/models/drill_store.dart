@@ -1,9 +1,10 @@
+import 'package:flutter/foundation.dart';
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
 
 import 'drill.dart';
 
-class DrillStore {
+class DrillStore extends ChangeNotifier {
   DrillStore._(this._db);
 
   final Database _db;
@@ -32,12 +33,17 @@ CREATE TABLE drills (
       Drill.fromMap(m),
   ];
 
-  Future<void> insert(Drill drill) => _db.insert(
-    'drills',
-    drill.toMap(),
-    conflictAlgorithm: ConflictAlgorithm.replace,
-  );
+  Future<void> insert(Drill drill) async {
+    await _db.insert(
+      'drills',
+      drill.toMap(),
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
+    notifyListeners();
+  }
 
-  Future<void> delete(String id) =>
-      _db.delete('drills', where: 'id = ?', whereArgs: [id]);
+  Future<void> delete(String id) async {
+    await _db.delete('drills', where: 'id = ?', whereArgs: [id]);
+    notifyListeners();
+  }
 }
