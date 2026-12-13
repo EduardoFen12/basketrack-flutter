@@ -27,11 +27,17 @@ CREATE TABLE drills (
   }
 
   /// Newest first. ISO-8601 UTC strings sort chronologically.
-  Future<List<Drill>> all() async =>
-      [for (final m in await _db.query('drills', orderBy: 'date DESC')) Drill.fromMap(m)];
+  Future<List<Drill>> all() async => [
+    for (final m in await _db.query('drills', orderBy: 'date DESC'))
+      Drill.fromMap(m),
+  ];
 
-  Future<void> insert(Drill drill) => _db.insert('drills', drill.toMap(),
-      conflictAlgorithm: ConflictAlgorithm.replace);
+  Future<void> insert(Drill drill) => _db.insert(
+    'drills',
+    drill.toMap(),
+    conflictAlgorithm: ConflictAlgorithm.replace,
+  );
 
-  Future<void> delete(String id) => _db.delete('drills', where: 'id = ?', whereArgs: [id]);
+  Future<void> delete(String id) =>
+      _db.delete('drills', where: 'id = ?', whereArgs: [id]);
 }

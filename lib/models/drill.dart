@@ -22,22 +22,22 @@ class Drill {
   final DateTime date;
 
   Map<String, Object?> toMap() => {
-        'id': id,
-        'shotType': shotType.storageValue,
-        'numberOfShots': numberOfShots,
-        'numberOfHits': numberOfHits,
-        'time': time,
-        'shootingSpot': shootingSpot,
-        'date': date.toUtc().toIso8601String(),
-      };
+    'id': id,
+    'shotType': shotType.storageValue,
+    'numberOfShots': numberOfShots,
+    'numberOfHits': numberOfHits,
+    'time': time,
+    'shootingSpot': shootingSpot,
+    'date': date.toUtc().toIso8601String(),
+  };
 
   factory Drill.fromMap(Map<String, Object?> m) => Drill(
-        id: m['id']! as String,
-        shotType: ShotType.fromStorage(m['shotType']! as String),
-        numberOfShots: m['numberOfShots']! as int,
-        numberOfHits: m['numberOfHits']! as int,
-        time: m['time']! as int,
-        shootingSpot: m['shootingSpot']! as String,
-        date: DateTime.parse(m['date']! as String),
-      );
+    id: m['id']! as String,
+    shotType: ShotType.fromStorage(m['shotType']! as String),
+    numberOfShots: m['numberOfShots']! as int,
+    numberOfHits: m['numberOfHits']! as int,
+    time: m['time']! as int,
+    shootingSpot: m['shootingSpot']! as String,
+    date: DateTime.parse(m['date']! as String),
+  );
 }

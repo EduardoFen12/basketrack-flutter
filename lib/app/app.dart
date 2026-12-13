@@ -15,15 +15,16 @@ class BaskeTrackApp extends StatelessWidget {
       brightness: b,
       fontFamily: 'BaiJamjuree',
       scaffoldBackgroundColor: c(AppColors.backgroundPrimary),
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: c(AppColors.blueGradient),
-        brightness: b,
-      ).copyWith(
-        surface: c(AppColors.backgroundPrimary),
-        onSurface: c(AppColors.labelPrimary),
-        primary: c(AppColors.blueGradient),
-        error: c(AppColors.error),
-      ),
+      colorScheme:
+          ColorScheme.fromSeed(
+            seedColor: c(AppColors.blueGradient),
+            brightness: b,
+          ).copyWith(
+            surface: c(AppColors.backgroundPrimary),
+            onSurface: c(AppColors.labelPrimary),
+            primary: c(AppColors.blueGradient),
+            error: c(AppColors.error),
+          ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: c(AppColors.backgroundSecondary),
       ),

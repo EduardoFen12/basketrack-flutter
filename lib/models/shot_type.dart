@@ -1,8 +1,20 @@
 import 'dart:ui' show Brightness;
 
 enum ShotType {
-  threePoint('3 Point', '3 Point', 'three_point', ['T1', 'T2', 'T3', 'T4', 'T5']),
-  midRange('Mid Range', 'Mid Range', 'mid_range', ['M1', 'M2', 'M3', 'M4', 'M5']),
+  threePoint('3 Point', '3 Point', 'three_point', [
+    'T1',
+    'T2',
+    'T3',
+    'T4',
+    'T5',
+  ]),
+  midRange('Mid Range', 'Mid Range', 'mid_range', [
+    'M1',
+    'M2',
+    'M3',
+    'M4',
+    'M5',
+  ]),
   paint('Paint', 'Paint', 'paint', ['P1', 'P2', 'P3', 'P4']);
 
   const ShotType(this.storageValue, this.label, this._imageName, this.spots);
