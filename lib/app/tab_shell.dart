@@ -1,9 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../models/drill_store.dart';
 import '../theme/app_colors.dart';
 
 class TabShell extends StatefulWidget {
-  const TabShell({super.key});
+  const TabShell({super.key, required this.store});
+
+  final DrillStore store;
 
   @override
   State<TabShell> createState() => _TabShellState();

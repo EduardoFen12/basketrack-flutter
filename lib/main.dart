@@ -1,7 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'app/app.dart';
+import 'models/drill_store.dart';
 
-void main() {
-  runApp(const BaskeTrackApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final store = await DrillStore.open();
+  runApp(BaskeTrackApp(store: store));
 }

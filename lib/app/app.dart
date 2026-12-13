@@ -1,10 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../models/drill_store.dart';
 import '../theme/app_colors.dart';
 import 'tab_shell.dart';
 
 class BaskeTrackApp extends StatelessWidget {
-  const BaskeTrackApp({super.key});
+  const BaskeTrackApp({super.key, required this.store});
+
+  final DrillStore store;
 
   static ThemeData _theme(Brightness b) {
     Color c(AppColors color) => color.resolve(b);
@@ -34,7 +37,7 @@ class BaskeTrackApp extends StatelessWidget {
       theme: _theme(Brightness.light),
       darkTheme: _theme(Brightness.dark),
       themeMode: ThemeMode.system,
-      home: const TabShell(),
+      home: TabShell(store: store),
     );
   }
 }
