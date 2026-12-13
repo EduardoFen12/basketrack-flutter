@@ -21,7 +21,7 @@ class _TabShellState extends State<TabShell> {
   Widget build(BuildContext context) {
     return NavigatorPopHandler(
       enabled: _index == 0,
-      onPopWithResult: (_) => _drillsNavigator.currentState?.pop(),
+      onPopWithResult: (_) => _drillsNavigator.currentState?.maybePop(),
       child: Scaffold(
         body: IndexedStack(
           index: _index,

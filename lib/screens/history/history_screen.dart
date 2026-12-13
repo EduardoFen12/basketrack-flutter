@@ -57,13 +57,21 @@ class _HistoryScreenState extends State<HistoryScreen> {
         child: ListenableBuilder(
           listenable: _vm,
           builder: (context, _) {
-            if (_vm.isEmpty) return const _EmptyState();
+            if (_vm.isEmpty) {
+              return const Column(
+                children: [
+                  Padding(padding: EdgeInsets.all(16), child: _Title()),
+                  Expanded(child: _EmptyState()),
+                ],
+              );
+            }
             return ListView.separated(
               padding: const EdgeInsets.all(16),
-              itemCount: _vm.drills.length,
+              itemCount: _vm.drills.length + 1,
               separatorBuilder: (_, _) => const SizedBox(height: 12),
               itemBuilder: (context, i) {
-                final drill = _vm.drills[i];
+                if (i == 0) return const _Title();
+                final drill = _vm.drills[i - 1];
                 return Dismissible(
                   key: ValueKey(drill.id),
                   direction: DismissDirection.endToStart,
@@ -86,6 +94,25 @@ class _HistoryScreenState extends State<HistoryScreen> {
               },
             );
           },
+        ),
+      ),
+    );
+  }
+}
+
+class _Title extends StatelessWidget {
+  const _Title();
+
+  @override
+  Widget build(BuildContext context) {
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: Text(
+        'History',
+        style: TextStyle(
+          fontSize: 34,
+          fontWeight: FontWeight.w800,
+          color: AppColors.labelPrimary.of(context),
         ),
       ),
     );

@@ -51,7 +51,7 @@ class HistoryViewModel extends ChangeNotifier {
 
   /// `Today, 08:30` / `Yesterday, 08:30` / full date.
   String dateLine(Drill d) {
-    final date = d.date.toLocal();
+    final date = d.date;
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
     final day = DateTime(date.year, date.month, date.day);

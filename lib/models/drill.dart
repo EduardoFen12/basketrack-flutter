@@ -38,6 +38,6 @@ class Drill {
     numberOfHits: m['numberOfHits']! as int,
     time: m['time']! as int,
     shootingSpot: m['shootingSpot']! as String,
-    date: DateTime.parse(m['date']! as String),
+    date: DateTime.parse(m['date']! as String).toLocal(),
   );
 }
